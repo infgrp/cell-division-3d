@@ -35,6 +35,8 @@ main { position: absolute; top: 56px; left: 0; right: 0; bottom: 0; display: fle
 #cap { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); width: min(780px, 92%); text-align: center;
   padding: 9px 16px; border-radius: 14px; background: rgba(8,16,30,.8); border: 1px solid var(--line); font-size: 15px; line-height: 1.55; }
 #cap b { color: var(--acc); }
+#cap .org { display: block; margin-top: 4px; font-size: 14px; color: #a8ecd2; }
+#cap .org b { color: #c9fbe6; }
 #cap .st { display: block; font-size: 17px; font-weight: 700; color: var(--acc); margin-bottom: 2px; }
 #tl { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px;
   padding: 8px 12px; border-radius: 999px; background: rgba(8,16,30,.85); border: 1px solid var(--line); width: min(760px, 94%); }
@@ -164,28 +166,28 @@ function stepCam(dt) {
 
 // ═════════════════════════ 시기 정보 ═════════════════════════
 const MITO = { dur: 30, stages: [
-  { n: "간기 (G₁기)", t0: 0, t1: 3, d: "세포가 자라며 단백질을 합성한다. 핵 속 DNA는 가는 실 모양의 <b>염색사</b>로 풀어져 있다." },
-  { n: "간기 (S기)", t0: 3, t1: 7, d: "<b>DNA가 복제</b>되어 DNA 양이 2배가 된다. 중심체도 복제되어 2개가 된다." },
-  { n: "간기 (G₂기)", t0: 7, t1: 9, d: "분열에 필요한 단백질을 합성하며 분열을 준비한다." },
-  { n: "전기", t0: 9, t1: 13.5, d: "염색사가 응축하여 <b>염색체</b>가 된다. 염색체는 동원체로 붙은 <b>자매 염색 분체</b> 2개로 되어 있다. 핵막과 인이 사라지고, 중심체가 양극으로 가며 <b>방추사</b>가 생긴다." },
-  { n: "중기", t0: 13.5, t1: 17.5, d: "방추사가 동원체에 붙어 염색체가 세포 가운데 <b>적도면</b>에 늘어선다. 염색체가 가장 굵고 뚜렷하여 <b>핵형 분석</b>에 쓰인다." },
-  { n: "후기", t0: 17.5, t1: 21, d: "동원체가 나뉘며 <b>자매 염색 분체가 분리</b>되어 방추사를 따라 양극으로 이동한다." },
-  { n: "말기 · 세포질 분열", t0: 21, t1: 27, d: "염색체가 풀어지고 핵막과 인이 다시 생겨 핵이 2개가 된다. 동물 세포는 세포막이 안쪽으로 오목하게 들어가 나뉘고(<b>세포질 만입</b>), 식물 세포는 가운데에 <b>세포판</b>이 생겨 나뉜다." },
-  { n: "딸세포 2개", t0: 27, t1: 30, d: "모세포와 <b>유전적으로 같은</b> 딸세포 2개가 생긴다. 핵상(2n)과 염색체 수(4개), DNA 양이 G₁기 모세포와 같다." },
+  { n: "간기 (G₁기)", t0: 0, t1: 3, d: "세포가 자라며 단백질을 합성한다. 핵 속 DNA는 가는 실 모양의 <b>염색사</b>로 풀어져 있다.", o: "세포는 납작하고 울퉁불퉁하다. <b>소포체</b>가 핵 둘레에 그물처럼 퍼져 있고, <b>골지체</b>는 핵 옆 중심체 가까이에 있다." },
+  { n: "간기 (S기)", t0: 3, t1: 7, d: "<b>DNA가 복제</b>되어 DNA 양이 2배가 된다. 중심체도 복제되어 2개가 된다.", o: "세포가 자라며 <b>미토콘드리아도 스스로 분열해 수가 늘어난다</b>. 중심체가 복제된다." },
+  { n: "간기 (G₂기)", t0: 7, t1: 9, d: "분열에 필요한 단백질을 합성하며 분열을 준비한다.", o: "소기관이 충분히 늘어나 두 딸세포에 나눠 줄 준비를 마친다." },
+  { n: "전기", t0: 9, t1: 13.5, d: "염색사가 응축하여 <b>염색체</b>가 된다. 염색체는 동원체로 붙은 <b>자매 염색 분체</b> 2개로 되어 있다. 핵막과 인이 사라지고, 중심체가 양극으로 가며 <b>방추사</b>가 생긴다.", o: "세포가 <b>둥글게</b> 변한다. <b>골지체가 작은 소낭으로 조각나고</b>, <b>핵막도 조각나</b> 소포체로 흡수된다." },
+  { n: "중기", t0: 13.5, t1: 17.5, d: "방추사가 동원체에 붙어 염색체가 세포 가운데 <b>적도면</b>에 늘어선다. 염색체가 가장 굵고 뚜렷하여 <b>핵형 분석</b>에 쓰인다.", o: "소포체·미토콘드리아 같은 소기관은 방추사를 피해 <b>세포 가장자리로 밀려난다</b>." },
+  { n: "후기", t0: 17.5, t1: 21, d: "동원체가 나뉘며 <b>자매 염색 분체가 분리</b>되어 방추사를 따라 양극으로 이동한다.", o: "가장자리의 소기관은 세포 양쪽에 거의 고르게 퍼져 있어 두 딸세포에 나뉘어 들어갈 준비가 된다." },
+  { n: "말기 · 세포질 분열", t0: 21, t1: 27, d: "염색체가 풀어지고 핵막과 인이 다시 생겨 핵이 2개가 된다. 동물 세포는 세포막이 안쪽으로 오목하게 들어가 나뉘고(<b>세포질 만입</b>), 식물 세포는 가운데에 <b>세포판</b>이 생겨 나뉜다.", o: "소포체 조각이 염색체를 감싸 <b>핵막이 다시 생기고</b>, 골지체 소낭이 모여 <b>골지체가 다시 생긴다</b>. 동물 세포는 <b>액틴·마이오신 수축환</b>이 조여 세포질을 나누고, 식물 세포는 <b>골지체 소낭이 적도면에 모여 세포판</b>이 된다." },
+  { n: "딸세포 2개", t0: 27, t1: 30, d: "모세포와 <b>유전적으로 같은</b> 딸세포 2개가 생긴다. 핵상(2n)과 염색체 수(4개), DNA 양이 G₁기 모세포와 같다.", o: "미토콘드리아·소포체 같은 소기관이 두 딸세포에 <b>나뉘어 들어간다</b>(DNA처럼 정확히 반반은 아니다). 딸세포는 다시 납작하게 퍼지고, 간기 동안 소기관이 다시 늘어난다." },
 ] };
 const MEIO = { dur: 40, stages: [
-  { n: "간기 (G₁기)", t0: 0, t1: 3, d: "세포가 자라며 분열을 준비한다. 어머니에게서 온 염색체(<b style='color:var(--m)'>분홍</b>)와 아버지에게서 온 염색체(<b style='color:var(--p)'>파랑</b>)가 한 쌍씩 있다(2n = 4)." },
-  { n: "간기 (S기)", t0: 3, t1: 7, d: "<b>DNA가 복제</b>되어 DNA 양이 2배가 된다." },
-  { n: "간기 (G₂기)", t0: 7, t1: 8.5, d: "분열을 준비한다." },
-  { n: "전기 Ⅰ", t0: 8.5, t1: 15, d: "염색체가 응축하고 <b>상동 염색체끼리 접합</b>하여 <b>2가 염색체</b>(염색 분체 4개)를 만든다. 이때 상동 염색체의 염색 분체 사이에서 <b>교차</b>가 일어나 일부가 서로 바뀔 수 있다." },
-  { n: "중기 Ⅰ", t0: 15, t1: 18, d: "2가 염색체가 적도면에 늘어선다. 상동 염색체 중 어느 것이 어느 극을 향할지는 <b>무작위</b>이다(독립적 분리)." },
-  { n: "후기 Ⅰ", t0: 18, t1: 21, d: "<b>상동 염색체가 분리</b>되어 양극으로 이동한다. 자매 염색 분체는 아직 붙어 있다." },
-  { n: "말기 Ⅰ · 세포질 분열", t0: 21, t1: 25, d: "세포질이 나뉘어 딸세포 2개가 된다. 염색체 수가 반으로 줄어 <b>핵상이 2n → n</b>이 된다. 각 염색체는 여전히 염색 분체 2개로 되어 있다." },
-  { n: "전기 Ⅱ", t0: 25, t1: 27, d: "<b>DNA 복제 없이</b> 곧바로 두 번째 분열이 시작된다. 방추사가 다시 생긴다." },
-  { n: "중기 Ⅱ", t0: 27, t1: 29.5, d: "각 세포에서 염색체가 적도면에 늘어선다." },
-  { n: "후기 Ⅱ", t0: 29.5, t1: 32.5, d: "<b>자매 염색 분체가 분리</b>되어 양극으로 이동한다. 체세포 분열의 후기와 비슷하다." },
-  { n: "말기 Ⅱ · 세포질 분열", t0: 32.5, t1: 37, d: "핵막이 다시 생기고 세포질이 나뉘어 딸세포가 4개가 된다." },
-  { n: "딸세포 4개 (생식세포)", t0: 37, t1: 40, d: "핵상이 <b>n</b>(염색체 2개)이고 DNA 양이 G₁기 모세포의 절반인 세포 4개가 생긴다. 교차와 독립적 분리 때문에 서로 <b>유전적으로 다르다</b>." },
+  { n: "간기 (G₁기)", t0: 0, t1: 3, d: "세포가 자라며 분열을 준비한다. 어머니에게서 온 염색체(<b style='color:var(--m)'>분홍</b>)와 아버지에게서 온 염색체(<b style='color:var(--p)'>파랑</b>)가 한 쌍씩 있다(2n = 4).", o: "세포는 납작하고 울퉁불퉁하다. <b>소포체</b>가 핵 둘레에 그물처럼 퍼져 있고, <b>골지체</b>는 핵 옆 중심체 가까이에 있다." },
+  { n: "간기 (S기)", t0: 3, t1: 7, d: "<b>DNA가 복제</b>되어 DNA 양이 2배가 된다.", o: "세포가 자라며 <b>미토콘드리아가 분열해 늘어나고</b>, 중심체가 복제된다." },
+  { n: "간기 (G₂기)", t0: 7, t1: 8.5, d: "분열을 준비한다.", o: "분열을 준비한다." },
+  { n: "전기 Ⅰ", t0: 8.5, t1: 15, d: "염색체가 응축하고 <b>상동 염색체끼리 접합</b>하여 <b>2가 염색체</b>(염색 분체 4개)를 만든다. 이때 상동 염색체의 염색 분체 사이에서 <b>교차</b>가 일어나 일부가 서로 바뀔 수 있다.", o: "세포가 둥글어지고, <b>골지체가 소낭으로 조각나며 핵막도 조각난다</b>." },
+  { n: "중기 Ⅰ", t0: 15, t1: 18, d: "2가 염색체가 적도면에 늘어선다. 상동 염색체 중 어느 것이 어느 극을 향할지는 <b>무작위</b>이다(독립적 분리).", o: "소기관은 방추사를 피해 <b>세포 가장자리로 밀려난다</b>." },
+  { n: "후기 Ⅰ", t0: 18, t1: 21, d: "<b>상동 염색체가 분리</b>되어 양극으로 이동한다. 자매 염색 분체는 아직 붙어 있다.", o: "소기관은 세포 양쪽에 거의 고르게 퍼져 있다." },
+  { n: "말기 Ⅰ · 세포질 분열", t0: 21, t1: 25, d: "세포질이 나뉘어 딸세포 2개가 된다. 염색체 수가 반으로 줄어 <b>핵상이 2n → n</b>이 된다. 각 염색체는 여전히 염색 분체 2개로 되어 있다.", o: "<b>수축환</b>이 조여 세포질이 나뉘고, 소기관이 두 딸세포로 나뉘어 들어간다. 잠깐 핵막이 다시 생긴다." },
+  { n: "전기 Ⅱ", t0: 25, t1: 27, d: "<b>DNA 복제 없이</b> 곧바로 두 번째 분열이 시작된다. 방추사가 다시 생긴다.", o: "핵막이 다시 조각나고 방추사가 새로 생긴다." },
+  { n: "중기 Ⅱ", t0: 27, t1: 29.5, d: "각 세포에서 염색체가 적도면에 늘어선다.", o: "소기관은 다시 방추사를 피해 가장자리로 밀려난다." },
+  { n: "후기 Ⅱ", t0: 29.5, t1: 32.5, d: "<b>자매 염색 분체가 분리</b>되어 양극으로 이동한다. 체세포 분열의 후기와 비슷하다.", o: "소기관이 각 세포의 양쪽으로 나뉜다." },
+  { n: "말기 Ⅱ · 세포질 분열", t0: 32.5, t1: 37, d: "핵막이 다시 생기고 세포질이 나뉘어 딸세포가 4개가 된다.", o: "수축환이 다시 조여 세포 4개로 나뉜다. <b>핵막과 골지체가 다시 생긴다</b>." },
+  { n: "딸세포 4개 (생식세포)", t0: 37, t1: 40, d: "핵상이 <b>n</b>(염색체 2개)이고 DNA 양이 G₁기 모세포의 절반인 세포 4개가 생긴다. 교차와 독립적 분리 때문에 서로 <b>유전적으로 다르다</b>.", o: "각 세포가 소기관을 나누어 받는다. 실제 <b>난자</b> 형성에서는 세포질이 한쪽으로 몰려 <b>큰 난세포 1개와 작은 극체</b>가 생긴다(여기서는 정자 형성처럼 고르게 나눔)." },
 ] };
 // 세포 1개당 값
 function dnaAt(mode, t) {
@@ -244,25 +246,33 @@ const nucleolus = B.MeshBuilder.CreateSphere("nl", { diameter: 0.9, segments: 16
 nucleolus.metadata = { info: "<b>인</b> — rRNA를 만들고 리보솜을 조립하는 곳. 전기에 사라졌다가 말기에 다시 나타난다." };
 function setNuc(m, p, r, a) { m.setEnabled(a > 0.01); m.position.copyFrom(p); m.scaling.setAll(r); m.visibility = a; }
 // 세포 (갈라지는 구)
-const cellMat = M("#ff9ec4", { a: 0.2, e: 0.35 });
+const cellMat = (() => {
+  const m = new B.StandardMaterial("cellm", scene); m.diffuseColor = C3.FromHexString("#ff9cc2"); m.emissiveColor = C3.FromHexString("#2a0f1c");
+  m.specularColor = new C3(0.35, 0.35, 0.35); m.specularPower = 64; m.alpha = 0.42; m.backFaceCulling = true;
+  const ef = new B.FresnelParameters(); ef.bias = 0.02; ef.power = 3.2; ef.leftColor = C3.FromHexString("#c45c86"); ef.rightColor = C3.Black(); m.emissiveFresnelParameters = ef;
+  const of = new B.FresnelParameters(); of.bias = 0.02; of.power = 2.8; of.leftColor = new C3(0.95, 0.95, 0.95); of.rightColor = new C3(0.1, 0.1, 0.1); m.opacityFresnelParameters = of;
+  return m; })();
 function makeCell() {
   const m = B.MeshBuilder.CreateSphere("cell", { diameter: 2, segments: 48, updatable: true }, scene);
   m.material = cellMat; m.isPickable = true; m.metadata = { info: "<b>세포막</b> — 동물 세포는 말기에 세포막이 적도면 쪽으로 오목하게 들어가 세포질이 둘로 나뉜다(세포질 만입)." };
   m._base = Float32Array.from(m.getVerticesData(B.VertexBuffer.PositionKind)); m._key = ""; return m;
 }
-function shapeCell(m, c, axis, f, d, r) {
-  const key = [c.x, c.y, c.z, axis.x, axis.y, f, d, r].map((v) => v.toFixed(3)).join(); if (key === m._key) return; m._key = key;
-  const b = m._base, pos = new Float32Array(b.length);
+function shapeCell(m, c, axis, f, d, r, flat, irr, ph) {   // 갈라지는 막: 반구마다 각도를 늘려 딸세포 구를 만들고, 표면은 울퉁불퉁하게
+  const b = m._base, pos = m._pos || (m._pos = new Float32Array(b.length));
+  d *= Math.abs(flat.x * axis.x + flat.y * axis.y + flat.z * axis.z);   // 퍼질 때도 두 반쪽 경계가 한 점에서 만나게
   for (let i = 0; i < b.length; i += 3) {
     const nx = b[i], ny = b[i + 1], nz = b[i + 2], pr = nx * axis.x + ny * axis.y + nz * axis.z, sd = pr >= 0 ? 1 : -1;
     let ux = nx - axis.x * pr, uy = ny - axis.y * pr, uz = nz - axis.z * pr; const ul = Math.hypot(ux, uy, uz) || 1; ux /= ul; uy /= ul; uz /= ul;
     const th = Math.acos(Math.min(1, Math.abs(pr))) * (1 + f), ca = Math.cos(th) * sd, sa = Math.sin(th);
-    pos[i] = c.x + axis.x * sd * d + r * (axis.x * ca + ux * sa);
-    pos[i + 1] = c.y + axis.y * sd * d + r * (axis.y * ca + uy * sa);
-    pos[i + 2] = c.z + axis.z * sd * d + r * (axis.z * ca + uz * sa);
+    const nz1 = 0.55 * Math.sin(2.7 * nx + 1.3 * ny + 0.8 + ph * 0.7) * Math.sin(2.1 * nz - 1.7 * ny + 1.9 - ph * 0.5)
+      + 0.3 * Math.sin(4.3 * ny + 3.7 * nz + 2.3 * nx + ph) + 0.15 * Math.sin(7.1 * nx - 6.3 * nz + 1.3 * ph) + 0.06 * Math.sin(13 * ny + 11 * nx - 2 * ph);
+    const re = r * (1 + irr * nz1);
+    pos[i] = c.x + axis.x * sd * d + flat.x * re * (axis.x * ca + ux * sa);
+    pos[i + 1] = c.y + axis.y * sd * d + flat.y * re * (axis.y * ca + uy * sa);
+    pos[i + 2] = c.z + axis.z * sd * d + flat.z * re * (axis.z * ca + uz * sa);
   }
   m.updateVerticesData(B.VertexBuffer.PositionKind, pos);
-  const nrm = []; B.VertexData.ComputeNormals(pos, m.getIndices(), nrm); m.updateVerticesData(B.VertexBuffer.NormalKind, nrm); m.refreshBoundingInfo();
+  const nrm = m._nrm || (m._nrm = []); nrm.length = 0; B.VertexData.ComputeNormals(pos, m.getIndices(), nrm); m.updateVerticesData(B.VertexBuffer.NormalKind, nrm); m.refreshBoundingInfo();
 }
 const cells = [makeCell(), makeCell(), makeCell()];
 // 식물 세포 (세포벽 상자 + 세포판)
@@ -284,6 +294,138 @@ const centros = [0, 1, 2, 3].map(() => {
 const NL = 8 + 4 * 11, spLines = []; for (let i = 0; i < NL; i++) spLines.push([V.Zero(), V.Zero()]);
 let spindle = B.MeshBuilder.CreateLineSystem("sp", { lines: spLines, updatable: true }, scene); spindle.color = C3.FromHexString("#dff3ff"); spindle.isPickable = false;
 const ASTER = []; seed = 9; for (let i = 0; i < 7; i++) ASTER.push(randDir());
+
+// ═════════════════════════ 세포 소기관 ═════════════════════════
+let showOrg = true;
+const UPV = V.Up(), AX = new V(1, 0, 0), AY = new V(0, 1, 0);
+const WHITE = (() => { const m = new B.StandardMaterial("wti", scene); m.diffuseColor = new C3(0.85, 0.85, 0.85); m.emissiveColor = new C3(0.14, 0.14, 0.14); m.specularColor = new C3(0.25, 0.25, 0.25); return m; })();
+const rgbOf = (h) => { const c = C3.FromHexString(h); return [c.r, c.g, c.b]; };
+function upTo(dir, q) { const d = dir.normalizeToNew(); if (V.Dot(UPV, d) < -0.9999) return B.Quaternion.RotationAxisToRef(AX, Math.PI, q); B.Quaternion.FromUnitVectorsToRef(UPV, d, q); return q; }
+class Dyn {
+  constructor(mesh, n, hex, info, mat) {
+    this.m = mesh; this.n = n; this.mat = new Float32Array(16 * n); this.col = new Float32Array(4 * n);
+    const c = rgbOf(hex); for (let i = 0; i < n; i++) this.col.set([c[0], c[1], c[2], 1], i * 4);
+    mesh.material = mat || WHITE; mesh.alwaysSelectAsActiveMesh = true;
+    mesh.thinInstanceSetBuffer("matrix", this.mat, 16, false); mesh.thinInstanceSetBuffer("color", this.col, 4, true);
+    if (info) { mesh.metadata = { info }; mesh.thinInstanceEnablePicking = true; } else mesh.isPickable = false;
+    this.q = new B.Quaternion(); this.M = new B.Matrix(); this.sc = new V();
+  }
+  set(i, p, dir, sx, sy, sz) {
+    if (dir) upTo(dir, this.q); else this.q.set(0, 0, 0, 1);
+    this.sc.set(sx, sy, sz); B.Matrix.ComposeToRef(this.sc, this.q, p, this.M); this.M.copyToArray(this.mat, i * 16);
+  }
+  hide(i) { this.mat.fill(0, i * 16, i * 16 + 16); }
+  flush(on) { this.m.setEnabled(on); if (on) this.m.thinInstanceBufferUpdated("matrix"); }
+}
+const sphereM = (seg = 8) => B.MeshBuilder.CreateSphere("ts", { diameter: 1, segments: seg }, scene);
+const cylM = () => B.MeshBuilder.CreateCylinder("tc", { height: 1, diameter: 1, tessellation: 8 }, scene);
+function homeIn(rMin, rMax, yMax = 0.92) { for (;;) { const d = randDir(); if (Math.abs(d.y) > yMax) continue; return d.scale(rr(rMin, rMax)); } }
+seed = 123;
+const MITOS = []; for (let i = 0; i < 20; i++) MITOS.push({ h: homeIn(0.6, 0.86), dir: randDir(), born: i < 11 ? -1 : 3.2 + (i - 11) * 0.6 });
+const ERS = []; for (let i = 0; i < 95; i++) { const h = homeIn(0.57, 0.74); ERS.push({ h, dir: V.Cross(h, randDir()).normalize(), len: rr(0.35, 0.7) }); }
+const RIBS = []; for (let i = 0; i < 240; i++) RIBS.push({ h: homeIn(0.52, 0.93) });
+const LYS = []; for (let i = 0; i < 8; i++) LYS.push({ h: homeIn(0.62, 0.86) });
+const GVES = []; for (let i = 0; i < 40; i++) GVES.push({ jit: randDir().scale(rr(0.1, 0.6)), hs: homeIn(0.6, 0.88) });
+const CHLS = []; for (let i = 0; i < 10; i++) CHLS.push({ h: homeIn(0.64, 0.88), dir: randDir() });
+const VACS = []; for (let i = 0; i < 5; i++) VACS.push({ h: homeIn(0.62, 0.8), r: rr(0.45, 0.7) });
+const NEF = []; for (let i = 0; i < 40; i++) NEF.push(randDir());
+const GOLGI_L = new V(0.64, 0.26, 0.3);
+const tiMito = new Dyn(sphereM(10), MITOS.length, "#ff6a2a", "<b>미토콘드리아</b> — 세포 호흡으로 ATP를 만든다. 자체 DNA가 있어 간기에 <b>스스로 분열해 늘어나고</b>, 세포가 나뉠 때 두 딸세포에 나뉘어 들어간다.");
+const tiER = new Dyn(cylM(), ERS.length, "#2f86ff", "<b>소포체</b> — 핵 둘레의 막 그물. 분열기에는 방추사를 피해 세포 가장자리로 밀려나고, <b>핵막 조각을 받아들였다가</b> 말기에 염색체를 감싸 새 핵막을 만든다.");
+const tiRib = new Dyn(sphereM(4), RIBS.length, "#efe9ff", null);
+const tiLys = new Dyn(sphereM(10), LYS.length, "#c77dff", "<b>리소좀</b> — 가수 분해 효소가 든 주머니. 분열할 때 두 딸세포에 나뉘어 들어간다.");
+const tiChl = new Dyn(sphereM(12), CHLS.length, "#46c35a", "<b>엽록체</b> — 미토콘드리아처럼 자체 DNA가 있어 <b>스스로 분열해 늘어나며</b>, 세포가 나뉠 때 두 딸세포에 나뉘어 들어간다.");
+const tiGv = new Dyn(sphereM(8), GVES.length, "#ffd34d", "<b>골지체 소낭</b> — 전기에 골지체가 작은 소낭으로 조각난 것. 말기에 다시 모여 골지체가 되고, 식물 세포에서는 적도면에 모여 <b>세포판</b>을 만든다.");
+const NF_N = 40 + 18 * 8;
+const tiNE = new Dyn(cylM(), NF_N, "#9a8cff", "<b>핵막 조각</b> — 전기에 핵막이 작은 조각으로 흩어져 소포체로 들어가고, 말기에 염색체 둘레로 다시 모여 새 핵막이 된다.");
+const vacMeshes = VACS.map(() => { const m = B.MeshBuilder.CreateSphere("vac", { diameter: 2, segments: 16 }, scene); m.material = M("#79c7ff", { a: 0.35, e: 0.3 });
+  m.metadata = { info: "<b>액포</b> — 식물 세포의 액포도 분열할 때 작게 나뉘어 두 딸세포로 들어가고, 딸세포가 자라며 다시 커진다." }; return m; });
+function makeGolgi() {
+  const n = new B.TransformNode("golgi", scene); n.rotationQuaternion = new B.Quaternion();
+  const cols = ["#ffe07a", "#ffd34d", "#ffc94a", "#ffbf47", "#ffb244"];
+  n._parts = cols.map((c, k) => { const m = B.MeshBuilder.CreateSphere("gs", { diameter: 1, segments: 16 }, scene); m.parent = n; m.material = M(c, { e: 0.3 });
+    m.scaling.set(1.3 - 0.12 * Math.abs(k - 2), 0.11, 0.75 - 0.06 * Math.abs(k - 2)); m.position.y = (k - 2) * 0.17; m.position.x = 0.05 * (k - 2) * (k - 2);
+    m.metadata = { info: "<b>골지체</b> — 납작한 주머니 더미. 분열기(전기)에는 <b>작은 소낭으로 조각나</b> 세포질에 흩어졌다가, 말기에 각 딸세포에서 <b>다시 모여</b> 골지체가 된다." }; return m; });
+  return n;
+}
+const golgis = [0, 1, 2, 3, 4].map(makeGolgi);
+function setGolgi(n, p, vis, sc) { const on = vis > 0.01; n.setEnabled(on); if (!on) return; n.position.copyFrom(p); upTo(p.length() > 1e-3 ? p.subtract(n._toward || V.Zero()) : UPV, n.rotationQuaternion); n.scaling.setAll(sc); n._parts.forEach((m) => (m.visibility = vis)); }
+const rings = [0, 1, 2].map(() => { const m = B.MeshBuilder.CreateTorus("ring", { diameter: 1, thickness: 0.022, tessellation: 64 }, scene); m.material = M("#ff4d4d", { e: 0.5 });
+  m.metadata = { info: "<b>수축환</b> — 액틴 섬유와 마이오신이 고리처럼 모여 끈을 조이듯 줄어들며 동물 세포의 세포질을 둘로 나눈다(세포질 만입)." }; return m; });
+
+const FLAT = new V(1.13, 0.84, 1.05), ONE = new V(1, 1, 1);
+function cellParams(t) {
+  const mi = mode === "mito", pl = mi && plant;
+  const rd = smooth(8.5, 10.5, t) * (1 - (mi ? smooth(27, 29.5, t) : smooth(37.2, 39.5, t)));
+  const grow = lerp(3.85, 4.2, smooth(0, 9, t));
+  const P = { mi, plant: pl, flat: pl ? ONE : V.Lerp(FLAT, ONE, rd), irr: lerp(0.075, 0.018, rd) };
+  if (mi) { P.f1 = smooth(21.8, 26, t); P.r1 = P.f1 > 0 ? lerp(4.2, 3.35, P.f1) : grow; P.d1 = P.r1 * Math.sin((Math.PI / 2) * P.f1); P.f2 = 0; P.r2 = P.r1; P.d2 = 0;
+    P.k1 = smooth(10.5, 13, t) * (1 - smooth(21.5, 24, t)); P.k2 = 0; P.second = false; }
+  else { P.f1 = smooth(21.4, 24.7, t); P.r1 = P.f1 > 0 ? lerp(4.2, 3.35, P.f1) : grow; P.d1 = 3.5 * Math.sin((Math.PI / 2) * P.f1); P.f2 = smooth(33, 36.6, t); P.r2 = lerp(3.35, 2.4, P.f2); P.d2 = P.r2 * Math.sin((Math.PI / 2) * P.f2);
+    P.k1 = smooth(11.5, 14, t) * (1 - smooth(21.5, 24, t)); P.k2 = smooth(25.2, 26.5, t) * (1 - smooth(33, 35, t)); P.second = t >= 24.8; }
+  return P;
+}
+function cellS(P) { return P.plant ? new V(lerp(4.4, 2.2, P.f1), 3.1, 3.1) : P.flat.scale(P.second ? P.r2 : P.r1); }
+function cellC(P, qx, qy) { return P.plant ? new V(qx * 2.3 * P.f1, 0, 0) : new V(qx * P.d1 * (P.second ? 1 : P.flat.x), P.mi ? 0 : qy * P.d2 * P.flat.y, 0); }
+function divMap(L, axis, f) { if (f <= 0) return L; const a = V.Dot(L, axis), sd = a >= 0 ? 1 : -1, a2 = sd * (2 * Math.min(Math.abs(a), 0.9) - 0.9); return L.add(axis.scale((a2 - a) * f)); }
+function excl(L, axis, k) { if (k <= 0) return L; const a = V.Dot(L, axis), pv = L.subtract(axis.scale(a)), rho = pv.length(); if (rho < 1e-4) return L;
+  return axis.scale(a).add(pv.scale(lerp(rho, 0.52 + 0.45 * rho, k) / rho)); }
+function mapL(h, P) {
+  let L = h.clone(); const qx = h.x >= 0 ? 1 : -1;
+  L = excl(divMap(L, AX, P.f1), AX, P.k1); const qy = L.y >= 0 ? 1 : -1;
+  if (!P.mi) L = excl(divMap(L, AY, P.f2), AY, P.k2);
+  const n = L.length(); if (n < 0.5) L.scaleInPlace(0.5 / Math.max(n, 1e-3)); else if (n > 0.84) L.scaleInPlace(0.84 / n);
+  const S = cellS(P), c = cellC(P, qx, qy);
+  return { pos: new V(c.x + L.x * S.x, c.y + L.y * S.y, c.z + L.z * S.z), qx, qy };
+}
+function daughterGolgi(qx, qy, P) { const S = cellS(P), c = cellC(P, qx, qy), o = P.mi ? new V(qx * 0.35, 0.45, 0.3) : new V(qx * 0.3, qy * 0.42, 0.3); return new V(c.x + o.x * S.x, c.y + o.y * S.y, c.z + o.z * S.z); }
+const OP = {};   // 이름표 자리
+function updOrg(t, P) {
+  const on = showOrg, mi = P.mi;
+  MITOS.forEach((o, i) => { const g = o.born < 0 ? 1 : smooth(o.born, o.born + 1, t); if (!on || g < 0.01) return tiMito.hide(i);
+    const p = mapL(o.h, P).pos; tiMito.set(i, p, o.dir, 0.42 * g, 1.05 * g, 0.42 * g); if (i === 2) OP.mito = p; if (i === 14) OP.newMito = p; });
+  tiMito.flush(on);
+  ERS.forEach((o, i) => { const p = mapL(o.h, P).pos; tiER.set(i, p, o.dir, 0.075, o.len, 0.075); if (i === 0) OP.er = p; }); tiER.flush(on);
+  RIBS.forEach((o, i) => tiRib.set(i, mapL(o.h, P).pos, null, 0.075, 0.075, 0.075)); tiRib.flush(on);
+  LYS.forEach((o, i) => tiLys.set(i, mapL(o.h, P).pos, null, 0.36, 0.36, 0.36)); tiLys.flush(on && !P.plant);
+  CHLS.forEach((o, i) => { const p = mapL(o.h, P).pos; tiChl.set(i, p, o.dir, 0.75, 1.15, 0.45); if (i === 0) OP.chl = p; }); tiChl.flush(on && P.plant);
+  VACS.forEach((o, i) => { const m = vacMeshes[i]; m.setEnabled(on && P.plant); if (on && P.plant) { m.position.copyFrom(mapL(o.h, P).pos); m.scaling.setAll(o.r * lerp(1, 0.75, P.f1)); } });
+  // 골지체: 전기에 조각 → 말기에 다시 모임
+  const g0 = 9.6, gr = mi ? (P.plant ? 25 : 23.8) : 35.3;
+  const gp = mapL(GOLGI_L, P).pos; OP.golgi = gp;
+  setGolgi(golgis[0], gp, on ? 1 - smooth(g0, g0 + 1.4, t) : 0, 1);
+  const ds = mi ? [[1, 0], [-1, 0]] : [[1, 1], [1, -1], [-1, 1], [-1, -1]], dv = on ? smooth(gr + 1.1, gr + 2.8, t) : 0;
+  for (let k = 0; k < 4; k++) { const d = ds[k]; if (!d) { setGolgi(golgis[k + 1], V.Zero(), 0, 1); continue; }
+    const p = daughterGolgi(d[0], d[1], P); golgis[k + 1]._toward = cellC(P, d[0], d[1]); setGolgi(golgis[k + 1], p, dv, mi ? 0.8 : 0.6); if (k === 0) OP.golgiD = p; }
+  GVES.forEach((v, i) => {
+    if (!on || t < g0) return tiGv.hide(i);
+    const ms = mapL(v.hs, P); let p = V.Lerp(gp.add(v.jit), ms.pos, smooth(g0, g0 + 2.2, t)), vis = smooth(g0, g0 + 0.6, t);
+    if (mi && P.plant) { p = V.Lerp(p, new V(0.12 * v.jit.x, v.jit.y * 4.8, v.jit.z * 4.8), smooth(21.2, 22.9, t)); vis *= 1 - smooth(22.8, 24, t); }
+    else { p = V.Lerp(p, daughterGolgi(ms.qx, ms.qy, P).add(v.jit.scale(0.35)), smooth(gr, gr + 2, t)); vis *= 1 - smooth(gr + 1.5, gr + 2.6, t); }
+    if (vis < 0.02) return tiGv.hide(i); tiGv.set(i, p, null, 0.17 * vis, 0.17 * vis, 0.17 * vis); if (i === 3) OP.ves = p;
+  });
+  tiGv.flush(on);
+  // 핵막 조각: 사라질 때 흩어지고, 다시 생길 때 모인다
+  const brk = mi ? [[10, [V.Zero()], 1.95]] : [[10.5, [V.Zero()], 1.95], [25, [new V(3.4, 0, 0), new V(-3.4, 0, 0)], 1.1]];
+  const ref = mi ? [[22.2, [new V(2.92, 0, 0), new V(-2.92, 0, 0)], 1.25]] : [[22.2, [new V(3.4, 0, 0), new V(-3.4, 0, 0)], 1.1], [33.7, [new V(3.5, 2.1, 0), new V(3.5, -2.1, 0), new V(-3.5, 2.1, 0), new V(-3.5, -2.1, 0)], 0.85]];
+  let ni = 0;
+  const frag = (p, u, vis, sz) => { if (ni >= NF_N) return; if (!on || vis < 0.02) tiNE.hide(ni); else tiNE.set(ni, p, u, sz * vis, 0.06, sz * vis); ni++; };
+  for (const [t0, cs, r] of brk) cs.forEach((c, ci) => { const n = ci === 0 && cs.length === 1 ? 40 : 18, k = smooth(t0, t0 + 3, t), vis = smooth(t0, t0 + 0.6, t) * (1 - smooth(t0 + 2.2, t0 + 3.4, t));
+    for (let j = 0; j < n; j++) { const u = NEF[(j * 7 + ci * 5) % 40], p = c.add(u.scale(r * (1 + 0.9 * k))); frag(p, u, vis, r * 0.28); if (j === 0 && ci === 0) OP.ne = vis > 0.3 ? p : null; } });
+  for (const [t0, cs, r] of ref) cs.forEach((c, ci) => { const k = smooth(t0, t0 + 1.8, t), vis = smooth(t0 - 0.2, t0 + 0.5, t) * (1 - smooth(t0 + 1.6, t0 + 2.4, t));
+    for (let j = 0; j < 18; j++) { const u = NEF[(j * 3 + ci * 11) % 40]; frag(c.add(u.scale(r * (1.9 - 0.9 * k))), u, vis, r * 0.4); } });
+  while (ni < NF_N) { tiNE.hide(ni); ni++; }
+  tiNE.flush(on);
+  // 수축환
+  rings.forEach((m) => m.setEnabled(false)); OP.ring = null;
+  if (!P.plant) {
+    const put = (m, c, axis, f, r) => { if (f < 0.02 || f > 0.985) return; const rad = r * Math.abs(Math.sin((Math.PI / 2) * (1 + f))) * 1.01; m.setEnabled(true); m.position.copyFrom(c);
+      m.rotation.set(0, 0, axis.x ? Math.PI / 2 : 0); m.scaling.setAll(2 * rad); if (!OP.ring) OP.ring = c.add(new V(0, axis.x ? rad + 0.4 : 0, axis.x ? 0 : -rad - 0.3)); };
+    if (mi || !P.second) put(rings[0], V.Zero(), AX, P.f1, P.r1);
+    else { put(rings[1], new V(3.5, 0, 0), AY, P.f2, P.r2); put(rings[2], new V(-3.5, 0, 0), AY, P.f2, P.r2); }
+  }
+}
+
 
 // ═════════════════════════ 시간에 따른 배치 ═════════════════════════
 let mode = "mito", plant = false;
@@ -371,30 +513,28 @@ function update(t) {
     setNuc(nuclei[3], new V(q[0][0], q[0][1], 0), 0.85, b); setNuc(nuclei[4], new V(q[1][0], q[1][1], 0), 0.85, b);
     if (b > 0.01) { setNuc(nuclei[1], new V(q[2][0], q[2][1], 0), 0.85, b); setNuc(nuclei[2], new V(q[3][0], q[3][1], 0), 0.85, b); }
   }
-  // 세포
-  const X = new V(1, 0, 0), Y = new V(0, 1, 0);
+  // 세포 (간기: 납작·울퉁불퉁 → 분열기: 둥글게 → 딸세포: 다시 퍼짐)
+  const X = AX, Y = AY, P = cellParams(t), ph = performance.now() * 0.00035;
   if (mi && plant) {
     cells.forEach((m) => m.setEnabled(false)); plantBox.setEnabled(true);
     const s = smooth(21.8, 26, t) * 6.5; plate.setEnabled(s > 0.02); plate.scaling.set(s, 1, s);
   } else {
     plantBox.setEnabled(false); plate.setEnabled(false);
-    if (mi) {
-      const f = smooth(21.8, 26, t), r = lerp(4.2, 3.35, f); cells[0].setEnabled(true); cells[1].setEnabled(false); cells[2].setEnabled(false);
-      shapeCell(cells[0], V.Zero(), X, f, r * 0.97 * f, r);
-    } else if (t < 24.8) {
-      const f = smooth(21.4, 24.7, t), r = lerp(4.2, 3.35, f); cells[0].setEnabled(true); cells[1].setEnabled(false); cells[2].setEnabled(false);
-      shapeCell(cells[0], V.Zero(), X, f, 3.5 * f, r);
+    if (mi || t < 24.8) {
+      cells[0].setEnabled(true); cells[1].setEnabled(false); cells[2].setEnabled(false);
+      shapeCell(cells[0], V.Zero(), X, P.f1, P.d1, P.r1, P.flat, P.irr, ph);
     } else {
-      const f = smooth(33, 36.6, t), r = lerp(3.35, 2.4, f); cells[0].setEnabled(false);
-      for (const [i, sx] of [[1, 1], [2, -1]]) { cells[i].setEnabled(true); shapeCell(cells[i], new V(sx * 3.5, 0, 0), Y, f, 2.2 * f, r); }
+      cells[0].setEnabled(false);
+      for (const [i, sx] of [[1, 1], [2, -1]]) { cells[i].setEnabled(true); shapeCell(cells[i], new V(sx * 3.5, 0, 0), Y, P.f2, P.d2, P.r2, P.flat, P.irr, ph + 2.1 * i); }
     }
   }
+  updOrg(t, P);
   // 중심체
-  const home = new V(0.3, 2.6, 0.6);
+  const home = new V(1.7, 1.75, 0.9);
   centros.forEach((n) => n.setEnabled(false));
   if (!(mi && plant)) {
     const dupC = t >= 5, mv = mi ? smooth(9.5, 13, t) : smooth(9.5, 13, t);
-    let p0 = V.Lerp(home, new V(mi ? 3.45 : 3.75, 0, 0), mv), p1 = V.Lerp(home.add(new V(0.4, 0.1, 0)), new V(mi ? -3.45 : -3.75, 0, 0), mv);
+    let p0 = V.Lerp(home, new V(mi ? 3.45 : 3.75, 0, 0), mv), p1 = V.Lerp(home.add(new V(0.35, -0.25, 0)), new V(mi ? -3.45 : -3.75, 0, 0), mv);
     if (mi) { const h = smooth(25, 27, t); p0 = V.Lerp(p0, new V(2.9, 1.7, 0.4), h); p1 = V.Lerp(p1, new V(-2.9, 1.7, 0.4), h); }
     centros[0].setEnabled(true); centros[0].position.copyFrom(p0); centros[1].setEnabled(dupC); centros[1].position.copyFrom(p1);
     if (!mi) {
@@ -446,6 +586,20 @@ function buildTags() {
   tag("염색사", win(0, 9.5, () => new V(0.2, -1.3, -1.2)), "");
   tag("세포막", () => (mi && plant) || T() > 21 ? null : new V(-3.2, -2.7, -0.8), "dim");
   tag("중심체", win(0, 40, () => (centros[0].isEnabled() ? centros[0].position.add(new V(0, 0.55, 0)) : null)), "");
+  const og = (a, b, f, cls = "") => tag(a, () => (showOrg && TL.t >= b[0] && TL.t < b[1] ? f() : null), cls);
+  og("골지체", [0, 9.6], () => OP.golgi && OP.golgi.add(new V(0, 0.7, 0)));
+  og("소포체", [0, 9.5], () => OP.er && OP.er.add(new V(0, 0.5, 0)), "dim");
+  og("미토콘드리아", [0, 3.5], () => OP.mito && OP.mito.add(new V(0, 0.75, 0)));
+  og("미토콘드리아가 분열해 늘어남", [3.8, 8.5], () => OP.newMito && OP.newMito.add(new V(0, 0.75, 0)), "hot");
+  og("골지체 → 소낭으로 조각남", [9.7, 12.8], () => OP.golgi && OP.golgi.add(new V(0, 0.9, 0)), "hot");
+  og("핵막 조각 → 소포체로", [mi ? 10.3 : 10.8, mi ? 12.6 : 13.1], () => OP.ne && OP.ne.add(new V(0, 0.45, 0)), "hot");
+  og("소기관은 가장자리로", [mi ? 14 : 15.5, mi ? 17.5 : 18], () => OP.mito && OP.mito.add(new V(0, 0.8, 0)));
+  og("수축환 (액틴·마이오신)", [mi ? 22.4 : 21.9, mi ? 25.6 : 24.4], () => OP.ring, "hot");
+  if (!mi) og("수축환", [33.4, 36.2], () => OP.ring, "hot");
+  og("핵막이 다시 생김", [mi ? 22.4 : 34, mi ? 24.6 : 36.2], () => new V(mi ? 2.92 : 3.5, mi ? -1.8 : 2.1 + 1.2, 0), "");
+  og("골지체 다시 생김", [mi ? 25.2 : 36.6, mi ? 29 : 40.1], () => OP.golgiD && OP.golgiD.add(new V(0, 0.7, 0)), "hot");
+  og("엽록체", [0, 9], () => (plant && mi && OP.chl ? OP.chl.add(new V(0, 0.8, 0)) : null));
+  og("골지체 소낭 → 세포판", [21.2, 23.2], () => (plant && mi && OP.ves ? OP.ves.add(new V(0, 0.5, 0)) : null), "hot");
   tag("방추사", win(mi ? 11.5 : 12.5, mi ? 22.5 : 22.5, () => V.Lerp(polesFor(TL.t)[0], V.Zero(), 0.45).add(new V(0, 1.2, 0))), "");
   if (mi) {
     tag("염색체 (자매 염색 분체 2개)", win(11, 17.6, () => ctr(0).add(new V(0, 1.35, 0))), "big");
@@ -501,12 +655,20 @@ function buildPanel() {
     이 세포는 <b>2n = 4</b>(상동 염색체 2쌍)입니다.</p>
     <div class="legend"><span><i style="background:var(--m)"></i>어머니에게서 온 염색체</span><span><i style="background:var(--p)"></i>아버지에게서 온 염색체</span></div>
     <div class="opts">${mi ? `<button type="button" data-v="animal" class="${plant ? "" : "on"}">🐾 동물 세포</button><button type="button" data-v="plant" class="${plant ? "on" : ""}">🌿 식물 세포</button>` : ""}
-      <button type="button" data-cam="front">정면에서 보기</button><button type="button" data-cam="tilt">비스듬히 보기</button><button type="button" data-cam="pole">극 쪽에서 보기</button></div></section>
+      <button type="button" data-cam="front">정면에서 보기</button><button type="button" data-cam="tilt">비스듬히 보기</button><button type="button" data-cam="pole">극 쪽에서 보기</button><button type="button" id="orgBtn" class="${showOrg ? "on" : ""}">🔬 소기관 ${showOrg ? "보임" : "숨김"}</button></div></section>
   <section class="card"><h3>지금 세포 하나에는</h3><div class="stats">
     <div><small>세포 수</small><b id="sCells"></b></div><div><small>핵상</small><b id="sPl"></b></div><div><small>염색체 수</small><b id="sChr"></b></div><div><small>DNA 상대량</small><b id="sDna"></b></div></div></section>
   <section class="card"><h3>세포 1개당 DNA 상대량</h3><canvas id="graph" width="740" height="320"></canvas></section>
   <section class="card"><h3>시기 (누르면 그 시기로)</h3><div id="stages">${st.map((s, i) => `<button type="button" data-i="${i}"><span>${i + 1}</span>${s.n}</button>`).join("")}</div></section>
-  <section class="card"><h3>누른 것</h3><div id="sel">염색체나 방추사 근처 물체를 눌러 보세요.</div></section>
+  <section class="card"><h3>누른 것</h3><div id="sel">염색체나 소기관을 눌러 보세요.</div></section>
+  <section class="card"><h3>분열할 때 세포 소기관은?</h3><ul>
+    <li><b>세포 모양</b>: 간기에는 납작하게 퍼져 있다가 분열기에 <b>둥글게</b> 변하고, 딸세포는 다시 퍼진다.</li>
+    <li><b>핵막</b>: 전기에 조각나 소포체로 흡수되고, 말기에 소포체 막이 염색체를 감싸 <b>다시 생긴다</b>.</li>
+    <li><b>골지체</b>: 전기에 <b>작은 소낭으로 조각나</b> 흩어졌다가 말기에 각 딸세포에서 다시 모인다. 식물 세포는 이 소낭이 모여 <b>세포판</b>을 만든다.</li>
+    <li><b>소포체</b>: 방추사를 피해 세포 가장자리로 밀려났다가 두 딸세포에 나뉜다.</li>
+    <li><b>미토콘드리아·엽록체</b>: 자체 DNA가 있어 간기에 <b>스스로 분열해 늘어나고</b>, 세포질 분열 때 두 딸세포에 <b>대략 반씩</b> 나뉜다.</li>
+    <li><b>리보솜·리소좀</b>: 세포질과 함께 나뉘어 들어간다.</li>
+    <li><b>수축환</b>(동물): 액틴·마이오신 고리가 조여 세포질을 나눈다.</li></ul></section>
   <section class="card"><h3>체세포 분열과 감수 분열 비교</h3><table class="cmp">
     <tr><th></th><th>체세포 분열</th><th>감수 분열</th></tr>
     <tr><td>분열 횟수</td><td>1회</td><td><b>2회</b> (DNA 복제는 1회)</td></tr>
@@ -518,6 +680,7 @@ function buildPanel() {
     <tr><td>유전적 구성</td><td>모세포와 같음</td><td>서로 다름</td></tr>
     <tr><td>일어나는 곳</td><td>몸의 세포, 생장점·형성층</td><td>정소·난소, 꽃밥·밑씨</td></tr></table></section>`;
   $("panel").querySelectorAll("#stages button").forEach((b) => (b.onclick = () => jump(+b.dataset.i)));
+  $("orgBtn").onclick = () => { showOrg = !showOrg; buildPanel(); buildTags(); };
   $("panel").querySelectorAll("[data-v]").forEach((b) => (b.onclick = () => { plant = b.dataset.v === "plant"; buildPanel(); buildTags(); }));
   $("panel").querySelectorAll("[data-cam]").forEach((b) => (b.onclick = () => {
     const r = mi ? 16.5 : 19.5, v = b.dataset.cam;
@@ -550,7 +713,7 @@ let lastStage = -1, lastStat = "";
 function updateUI(t) {
   const st = cur().stages, i = stageIdx(t);
   if (i !== lastStage) {
-    lastStage = i; $("cap").innerHTML = `<span class="st">${i + 1}. ${st[i].n}</span>${st[i].d}`;
+    lastStage = i; $("cap").innerHTML = `<span class="st">${i + 1}. ${st[i].n}</span>${st[i].d}` + (showOrg ? `<span class="org">🔬 소기관: ${st[i].o}</span>` : "");
     $("panel").querySelectorAll("#stages button").forEach((b) => b.classList.toggle("on", +b.dataset.i === i));
   }
   const s = statsAt(mode, t), key = JSON.stringify([s.cells, s.ploidy, s.chr, s.dna.toFixed(1)]);
@@ -567,7 +730,7 @@ engine.runRenderLoop(() => {
   const dt = Math.min(engine.getDeltaTime() / 1000, 0.05); stepCam(dt);
   if (TL.playing) { TL.t = Math.min(TL.dur, TL.t + dt * TL.speed); if (TL.t >= TL.dur) setPlay(false); }
   $("scrub").value = TL.t / TL.dur; $("time").textContent = TL.t.toFixed(1) + " s";
-  if (TL.t !== lastT || camTw) { update(TL.t); updateUI(TL.t); lastT = TL.t; }
+  update(TL.t); if (TL.t !== lastT) { updateUI(TL.t); lastT = TL.t; }
   scene.render(); placeTags();
 });
 addEventListener("resize", () => engine.resize());
